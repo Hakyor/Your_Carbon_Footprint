@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بصمتك الكربونية - الرئيسية</title>
+    <link rel="icon" href="Assets/img/Icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Assets/css/master.css">
+    <script src="Assets/js/comment-system-loader.js"></script>
+    <script src="Assets/js/comments-system.js"></script>
+    <style>
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('Assets/img/earth-bg.jpg') no-repeat center center;
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .cta-button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .cta-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .cta-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .features-section {
+            padding: 60px 20px;
+            background-color: #f9f9f9;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .comment-section {
+            padding: 60px 20px;
+        }
+        
+        .comment-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+        
+        .comment-form textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            resize: vertical;
+        }
+        
+        .comments-container {
+            margin-top: 30px;
+        }
+        
+        .comment {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .comment-author {
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        .comment-date {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .comment-content {
+            line-height: 1.6;
+        }
+        
+        .about-section {
+            padding: 60px 20px;
+            background: linear-gradient(to right, #f1f8e9, #e8f5e9);
+        }
+        
+        /* أنماط قسم التعليقات */
+        .comments-section {
+            margin-top: 40px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .comments-section h2 {
+            color: #2ecc71;
+            border-bottom: 2px solid #2ecc71;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .comments-section h2 i {
+            margin-left: 10px;
+        }
+        
+        .comment-form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .comment-form h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .comment-form textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        .comments-container {
+            margin-top: 20px;
+        }
+        
+        .comment {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border-right: 4px solid #2ecc71;
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .comment-author {
+            font-weight: bold;
+            color: #3498db;
+            display: flex;
+            align-items: center;
+        }
+        
+        .comment-author i {
+            margin-left: 8px;
+        }
+        
+        .comment-date {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .comment-content {
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .no-comments {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .comment-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .comment-likes {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .comment-likes:hover {
+            color: #e74c3c;
+        }
+        
+        .comment-likes i {
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="auth-buttons">
+            <button id="authButton" onclick="handleAuth()"><i class="fas fa-user"></i> تسجيل الدخول</button>
+        </div>
+        
+        <h1><i class="fas fa-leaf"></i> بصمتك الكربونية</h1>
+        <p>احسب تأثيرك على البيئة واتخذ خطوات نحو حياة أكثر استدامة</p>
+    </header>
+
+    <section class="hero">
+        <h1>مرحباً بك في "بصمتك الكربونية"</h1>
+        <p>منصة عربية لقياس وتقليل تأثيرك البيئي للمساهمة في مستقبل أكثر استدامة</p>
+        <div class="cta-buttons">
+            <a href="Carbonfootprint1.html" class="cta-button cta-primary">ابدأ الحساب الآن</a>
+            <a href="login.html" class="cta-button cta-secondary">تسجيل الدخول</a>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <h2>عن "بصمتك الكربونية"</h2>
+            <p>"بصمتك الكربونية" هي منصة مبتكرة تهدف إلى زيادة الوعي البيئي وتشجيع الأفراد على تقليل تأثيرهم على البيئة. من خلال أدواتنا البسيطة والفعالة، يمكنك قياس بصمتك الكربونية والحصول على نصائح مخصصة لتقليلها.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-calculator"></i>
+                    <h3>حاسبة البصمة الكربونية</h3>
+                    <p>احسب تأثيرك البيئي بناءً على عاداتك اليومية في النقل والطاقة والغذاء</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>نصائح مخصصة</h3>
+                    <p>احصل على توصيات شخصية لتقليل بصمتك الكربونية وتوفير المال</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>تتبع التقدم</h3>
+                    <p>تابع تقدمك في رحلتك نحو حياة أكثر استدامة مع مرور الوقت</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<div id="comments-component">
+    <div style="text-align: center; padding: 20px;">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>جاري تحميل نظام التعليقات...</p>
+    </div>
+</div>
+
+
+    <footer>
+        <p>© 2025 بصمتك الكربونية - كل الحقوق محفوظة</p>
+        <p>المساهمة في الحفاظ على كوكب الأرض مسؤوليتنا جميعاً</p>
+    </footer>
+
+    <script>
+
+        // تحديث واجهة المستخدم بناءً على حالة المصادقة
+        function updateAuthUI() {
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            const authButton = document.getElementById('authButton');
+            
+            if (user) {
+                authButton.innerHTML = '<i class="fas fa-sign-out-alt"></i> تسجيل الخروج (' + user.name + ')';
+            } else {
+                authButton.innerHTML = '<i class="fas fa-user"></i> تسجيل الدخول';
+            }
+        }
+
+
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            
+
+            }
+        );
+    </script>
+</body>
+</html>

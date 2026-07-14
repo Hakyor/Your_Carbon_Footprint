@@ -1,0 +1,291 @@
+{
+    "users": [
+        {
+            "id": "68bc7db1489ca",
+            "name": "Hamza",
+            "email": "hakyorelekiaby@gmail.com",
+            "password": "xxxx2000",
+            "created_at": "2025-09-06 18:30:09"
+        }
+    ],
+    "carbon_results": [
+        {
+            "id": "1757190030200",
+            "user_id": "1757190020092",
+            "calculation_date": "2025-09-06T20:20:30.200Z",
+            "transport_km": 50,
+            "electricity_kwh": 20,
+            "diet_type": "meatDaily",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "frequentNew",
+            "total_footprint": 7.27,
+            "recommendations": [
+                "جرب تقليل استهلاك اللحوم وزيادة الوجبات النباتية في نظامك الغذائي"
+            ]
+        },
+        {
+            "id": "1757190141357",
+            "user_id": "1757190106964",
+            "calculation_date": "2025-09-06T20:22:21.357Z",
+            "transport_km": 80,
+            "electricity_kwh": 40,
+            "diet_type": "vegetarian",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "reuse",
+            "total_footprint": 5.78,
+            "recommendations": [
+                "بصمتك الكربونية جيدة! استمر في الحفاظ على هذا المستوى"
+            ]
+        },
+        {
+            "id": "1757227857912",
+            "user_id": "1757227826829",
+            "calculation_date": "2025-09-07T06:50:57.912Z",
+            "transport_km": 20,
+            "electricity_kwh": 50,
+            "diet_type": "vegetarian",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "sometimesNew",
+            "total_footprint": 5.56,
+            "recommendations": [
+                "بصمتك الكربونية جيدة! استمر في الحفاظ على هذا المستوى"
+            ]
+        },
+        {
+            "id": "1757233133061",
+            "user_id": "1757190020092",
+            "calculation_date": "2025-09-07T08:18:53.061Z",
+            "transport_km": 20,
+            "electricity_kwh": 40,
+            "diet_type": "meatSometimes",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "frequentNew",
+            "total_footprint": 6.3,
+            "recommendations": [
+                "جرب تقليل استهلاك اللحوم وزيادة الوجبات النباتية في نظامك الغذائي"
+            ]
+        },
+        {
+            "id": "1757409596693",
+            "user_id": "1757190020092",
+            "calculation_date": "2025-09-09T09:19:56.693Z",
+            "transport_km": 20,
+            "electricity_kwh": 20,
+            "diet_type": "meatDaily",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "frequentNew",
+            "total_footprint": 6.88,
+            "recommendations": [
+                "جرب تقليل استهلاك اللحوم وزيادة الوجبات النباتية في نظامك الغذائي"
+            ]
+        },
+        {
+            "id": "1757434963546",
+            "user_id": "1757190020092",
+            "calculation_date": "2025-09-09T16:22:43.546Z",
+            "transport_km": 10,
+            "electricity_kwh": 100,
+            "diet_type": "meatDaily",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "frequentNew",
+            "total_footprint": 7.23,
+            "recommendations": [
+                "جرب تقليل استهلاك اللحوم وزيادة الوجبات النباتية في نظامك الغذائي"
+            ]
+        },
+        {
+            "id": "1757445376957",
+            "user_id": "1757190020092",
+            "calculation_date": "2025-09-09T19:16:16.957Z",
+            "transport_km": 10,
+            "electricity_kwh": 20,
+            "diet_type": "meatDaily",
+            "air_travel_hours": 3,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "frequentNew",
+            "total_footprint": 7.02,
+            "recommendations": [
+                "جرب تقليل استهلاك اللحوم وزيادة الوجبات النباتية في نظامك الغذائي"
+            ]
+        },
+        {
+            "id": "1757526044153",
+            "user_id": "1757190020092",
+            "calculation_date": "2025-09-10T17:40:44.153Z",
+            "transport_km": 20,
+            "electricity_kwh": 20,
+            "diet_type": "meatDaily",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "frequentNew",
+            "total_footprint": 6.88,
+            "recommendations": [
+                "جرب تقليل استهلاك اللحوم وزيادة الوجبات النباتية في نظامك الغذائي"
+            ]
+        },
+        {
+            "id": "1757585569928",
+            "user_id": "1757190020092",
+            "calculation_date": "2025-09-11T10:12:49.928Z",
+            "transport_km": 19,
+            "electricity_kwh": 10,
+            "diet_type": "meatDaily",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "frequentNew",
+            "total_footprint": 6.81,
+            "recommendations": [
+                "جرب تقليل استهلاك اللحوم وزيادة الوجبات النباتية في نظامك الغذائي"
+            ]
+        },
+        {
+            "id": "1757881444614",
+            "user_id": "1757190020092",
+            "calculation_date": "2025-09-14T20:24:04.614Z",
+            "transport_km": 10,
+            "electricity_kwh": 10,
+            "diet_type": "meatDaily",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "frequentNew",
+            "total_footprint": 6.69,
+            "recommendations": [
+                "جرب تقليل استهلاك اللحوم وزيادة الوجبات النباتية في نظامك الغذائي"
+            ]
+        },
+        {
+            "id": "1757881455320",
+            "user_id": "1757190020092",
+            "calculation_date": "2025-09-14T20:24:15.320Z",
+            "transport_km": 2,
+            "electricity_kwh": 2,
+            "diet_type": "meatDaily",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "frequentNew",
+            "total_footprint": 6.54,
+            "recommendations": [
+                "جرب تقليل استهلاك اللحوم وزيادة الوجبات النباتية في نظامك الغذائي"
+            ]
+        },
+        {
+            "id": "1757881468138",
+            "user_id": "1757190020092",
+            "calculation_date": "2025-09-14T20:24:28.138Z",
+            "transport_km": 2,
+            "electricity_kwh": 2,
+            "diet_type": "vegan",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "minimalist",
+            "total_footprint": 3.74,
+            "recommendations": [
+                "بصمتك الكربونية جيدة! استمر في الحفاظ على هذا المستوى"
+            ]
+        },
+        {
+            "id": "1757881476472",
+            "user_id": "1757190020092",
+            "calculation_date": "2025-09-14T20:24:36.472Z",
+            "transport_km": 0,
+            "electricity_kwh": 2,
+            "diet_type": "vegan",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "minimalist",
+            "total_footprint": 3.71,
+            "recommendations": [
+                "بصمتك الكربونية جيدة! استمر في الحفاظ على هذا المستوى"
+            ]
+        },
+        {
+            "id": "1757881484567",
+            "user_id": "1757190020092",
+            "calculation_date": "2025-09-14T20:24:44.567Z",
+            "transport_km": 0,
+            "electricity_kwh": 0,
+            "diet_type": "vegan",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "minimalist",
+            "total_footprint": 3.7,
+            "recommendations": [
+                "بصمتك الكربونية جيدة! استمر في الحفاظ على هذا المستوى"
+            ]
+        },
+        {
+            "id": "1757881495914",
+            "user_id": "1757190020092",
+            "calculation_date": "2025-09-14T20:24:55.915Z",
+            "transport_km": 0,
+            "electricity_kwh": 0,
+            "diet_type": "vegan",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "minimalist",
+            "total_footprint": 3.7,
+            "recommendations": [
+                "بصمتك الكربونية جيدة! استمر في الحفاظ على هذا المستوى"
+            ]
+        },
+        {
+            "id": "1772298738521",
+            "user_id": "1757190020092",
+            "calculation_date": "2026-02-28T17:12:18.521Z",
+            "transport_km": 20,
+            "electricity_kwh": 600,
+            "diet_type": "meatSometimes",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "frequentNew",
+            "total_footprint": 9.66,
+            "recommendations": [
+                "استخدم أجهزة كهربائية موفرة للطاقة وأطفئ الأجهزة في وضع الاستعداد",
+                "جرب تقليل استهلاك اللحوم وزيادة الوجبات النباتية في نظامك الغذائي"
+            ]
+        },
+        {
+            "id": "1780402939693",
+            "user_id": "1757190020092",
+            "calculation_date": "2026-06-02T12:22:19.693Z",
+            "transport_km": 50,
+            "electricity_kwh": 200,
+            "diet_type": "meatSometimes",
+            "air_travel_hours": 0,
+            "heating_type": "naturalGas",
+            "waste_level": "low",
+            "shopping_habits": "sometimesNew",
+            "total_footprint": 7.15,
+            "recommendations": [
+                "جرب تقليل استهلاك اللحوم وزيادة الوجبات النباتية في نظامك الغذائي"
+            ]
+        }
+    ],
+    "statistics": {
+        "total_calculations": 17,
+        "last_updated": "2026-06-02 12:22:19",
+        "average_footprint": 6.15
+    }
+}

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بصمتك الكربونية</title>
+    <link rel="icon" href="Assets\img\Icon.png">
+    <!-- روابط CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Assets/css/master.css">
+    <!-- روابط JavaScript -->
+    <script src="Assets/js/main.js"></script>
+    <script src="Assets/js/calculator.js"></script>
+    <script src="Assets/js/comment-system-loader.js"></script>
+    <script src="Assets/js/comments-system.js"></script>
+    <script>
+    // Check if user is logged in
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+    if (!currentUser) {
+    window.location.href = "login.html";
+}
+</script>
+</head>
+<body>
+    <header>
+        <div class="auth-buttons">
+            <button id="authButton" onclick="handleAuth()"><i class="fas fa-user"></i> تسجيل الدخول</button>
+        </div>
+        
+        <h1><i class="fas fa-leaf"></i> بصمتك الكربونية</h1>
+        <p>احسب تأثيرك على البيئة واتخذ خطوات نحو حياة أكثر استدامة</p>
+    </header>
+    
+    <div class="container">
+        <div class="card">
+            <h2><i class="fas fa-calculator"></i> احسب بصمتك الكربونية</h2>
+            
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('basic')">البيانات الأساسية</div>
+                <div class="tab" onclick="switchTab('advanced')">بيانات متقدمة</div>
+            </div>
+            
+            <div id="basic-tab" class="tab-content active">
+                <form id="carbonForm">
+                    <div class="form-group">
+                        <label for="transport"><i class="fas fa-car"></i> كم كيلومتر تقطع بالسيارة أسبوعياً؟</label>
+                        <input type="number" id="transport" min="0" placeholder="أدخل المسافة بالكيلومتر">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="electricity"><i class="fas fa-bolt"></i> ما هو استهلاكك الشهري للكهرباء (كيلوواط/ساعة)؟</label>
+                        <input type="number" id="electricity" min="0" placeholder="أدخل قيمة الاستهلاك">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="diet"><i class="fas fa-utensils"></i> ما هو نظامك الغذائي الأساسي؟</label>
+                        <select id="diet">
+                            <option value="meatDaily">لحوم يومياً</option>
+                            <option value="meatSometimes">لحوم عدة مرات أسبوعياً</option>
+                            <option value="vegetarian">نباتي (لا لحوم)</option>
+                            <option value="vegan">نباتي صرف (لا منتجات حيوانية)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="shopping"><i class="fas fa-shopping-cart"></i> ما هي عاداتك في التسوق؟</label>
+                        <select id="shopping">
+                            <option value="frequentNew">أشتري منتجات جديدة باستمرار</option>
+                            <option value="sometimesNew">أشتري منتجات جديدة أحياناً</option>
+                            <option value="reuse">أفضل إعادة الاستخدام والتدوير</option>
+                            <option value="minimalist">أعيش حياة بسيطة مع مشتريات قليلة</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            
+            <div id="advanced-tab" class="tab-content">
+                <div class="form-group">
+                    <label for="airTravel"><i class="fas fa-plane"></i> كم ساعة طيران سنوياً؟</label>
+                    <input type="number" id="airTravel" min="0" placeholder="عدد ساعات الطيران">
+                </div>
+                
+                <div class="form-group">
+                    <label for="heating"><i class="fas fa-fire"></i> ما هو مصدر التدفئة في منزلك؟</label>
+                    <select id="heating">
+                        <option value="naturalGas">غاز طبيعي</option>
+                        <option value="electricity">كهرباء</option>
+                        <option value="solar">طاقة شمسية</option>
+                        <option value="other">مصدر آخر</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="waste"><i class="fas fa-trash"></i> ما هي كمية النفايات التي تنتجها أسبوعياً؟</label>
+                    <select id="waste">
+                        <option value="low">قليلة (أقل من كيس واحد)</option>
+                        <option value="medium">متوسطة (1-2 أكياس)</option>
+                        <option value="high">كثيرة (أكثر من 2 أكياس)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button type="button" onclick="calculateFootprint()"><i class="fas fa-calculator"></i> احسب بصمتك الكربونية</button>
+        </div>
+        
+        <div class="card result-section" id="resultSection">
+            <h2><i class="fas fa-chart-line"></i> نتيجتك</h2>
+            <p>بصمتك الكربونية السنوية تقدر بـ:</p>
+            <div class="carbon-score" id="carbonScore">0 طن</div>
+            
+            <div class="progress-bar">
+                <div class="progress" id="carbonProgress"></div>
+            </div>
+            
+            <div class="comparison">
+                <div class="comparison-item">
+                    <h3>المتوسط العالمي</h3>
+                    <p>4 أطنان</p>
+                </div>
+                <div class="comparison-item">
+                    <h3>الهدف العالمي</h3>
+                    <p>2 طن</p>
+                </div>
+                <div class="comparison-item">
+                    <h3>بصمتك</h3>
+                    <p id="userComparison">0 طن</p>
+                </div>
+            </div>
+            
+            <div class="savings-calculator">
+                <h3><i class="fas fa-money-bill-wave"></i> كم يمكنك توفير؟</h3>
+                <p>ادخل معدل إنفاقك الشهري على الطاقة والمواصلات:</p>
+                <input type="number" id="monthlySpending" placeholder="المبلغ بالجنيه المصري" min="0">
+                <button onclick="calculateSavings()"><i class="fas fa-calculator"></i> احسب التوفير</button>
+                <div class="savings-result" id="savingsResult"></div>
+            </div>
+            
+            <div class="recommendations">
+                <h3><i class="fas fa-lightbulb"></i> اقتراحات لتقليل بصمتك الكربونية</h3>
+                <ul id="recommendationsList">
+                    <!-- سيتم ملؤها بواسطة الجافاسكريبت -->
+                </ul>
+            </div>
+            
+            <div class="carbon-tips">
+                <h3><i class="fas fa-seedling"></i> نصائح للحد من البصمة الكربونية</h3>
+                <div class="tip-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <p>استخدم مصابيح LED موفرة للطاقة والتي تستهلك طاقة أقل بنسبة 80% من المصابيح التقليدية</p>
+                </div>
+                <div class="tip-item">
+                    <i class="fas fa-tint"></i>
+                    <p>قلل استهلاك الماء الساخن، فذلك يوفر الطاقة المستخدمة في التدفئة</p>
+                </div>
+                <div class="tip-item">
+                    <i class="fas fa-recycle"></i>
+                    <p>قم بإعادة التدوير وقلل من استخدام البلاستيك لمرة واحدة</p>
+                </div>
+            </div>
+            
+            <div class="weekly-challenges">
+                <h3><i class="fas fa-trophy"></i> تحديات هذه الأسبوع</h3>
+                <div class="challenges-container">
+                    <div class="challenge-card">
+                        <h4><i class="fas fa-walking"></i> امشِ مسافة كيلومتر</h4>
+                        <p>استبدل قيادة السيارة بالمشي للمسافات القصيرة ولو ليوم واحد فقط هذا الأسبوع</p>
+                        <button onclick="acceptChallenge('مشي')"><i class="fas fa-check"></i> قبل التحدي</button>
+                    </div>
+                    <div class="challenge-card">
+                        <h4><i class="fas fa-carrot"></i> يوم بدون لحوم</h4>
+                        <p>جرب تناول وجبات نباتية ليوم واحد هذا الأسبوع</p>
+                        <button onclick="acceptChallenge('نباتي')"><i class="fas fa-check"></i> قبل التحدي</button>
+                    </div>
+                    <div class="challenge-card">
+                        <h4><i class="fas fa-plug"></i> تقليل الاستهلاك</h4>
+                        <p>افصل جميع الأجهزة الإلكترونية غير المستخدمة لمدة 24 ساعة</p>
+                        <button onclick="acceptChallenge('طاقة')"><i class="fas fa-check"></i> قبل التحدي</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="social-share">
+                <button onclick="shareResults('facebook')"><i class="fab fa-facebook"></i> مشاركة على فيسبوك</button>
+                <button onclick="shareResults('twitter')"><i class="fab fa-twitter"></i> مشاركة على تويتر</button>
+                <button onclick="shareResults('whatsapp')"><i class="fab fa-whatsapp"></i> مشاركة على واتساب</button>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-star"></i> مميزات إضافية</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-chart-pie"></i>
+                    <h3>تتبع التقدم</h3>
+                    <p>احفظ نتائجك وتابع تقدمك في تقليل بصمتك الكربونية مع مرور الوقت</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>تذكيرات شهرية</h3>
+                    <p>احصل على تذكيرات لإعادة الحساب ومتابعة أهداف الاستدامة</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-book"></i>
+                    <h3>مكتبة الموارد</h3>
+                    <p>وصول إلى مقالات وفيديوهات عن الاستدامة والحياة الخضراء</p>
+                    <a href="https://www.unep.org/ar" target="_blank" class="resource-link">برنامج الأمم المتحدة للبيئة</a>
+                    <a href="https://www.eeaa.gov.eg" target="_blank" class="resource-link">جهاز شئون البيئة المصري</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم جديد: جهود الدولة المصرية في الحفاظ على البيئة -->
+        <div class="card egypt-efforts">
+            <h2><i class="fas fa-monument"></i> جهود الدولة المصرية في الحفاظ على البيئة</h2>
+            
+            <div class="egypt-president">
+                <img src="Assets\img\1.jpeg" alt="الرئيس عبد الفتاح السيسي" id="presidentImage">
+                <p>الرئيس عبد الفتاح السيسي يوجه بضرورة الحفاظ على البيئة وتحقيق أهداف التنمية المستدامة</p>
+                <a href="https://www.presidency.eg/ar/%D9%85%D8%B5%D8%B1/%D8%B1%D8%A4%D9%8A%D8%A9-%D9%85%D8%B5%D8%B1-2030/" target="_blank" class="info-link">المزيد عن رؤية مصر 2030</a>
+            </div>
+            
+            <div class="efforts-intro">
+                <h2>مصر تتحول إلى الأخضر</h2>
+                <p>تسعى الدولة المصرية جاهدة لتحقيق أهداف التنمية المستدامة ورؤية مصر 2030، حيث أولت قضية التغير المناخي والحفاظ على البيئة أولوية قصوى. وفيما يلي أبرز الجهود والمبادرات المصرية في هذا المجال:</p>
+            </div>
+            
+            <div class="efforts-images">
+                <div class="effort-image">
+                    <img src="Assets\img\2.jpeg" alt="مشروعات الطاقة الشمسية في مصر">
+                    <div class="effort-image-caption">مجمع بنبان للطاقة الشمسية في أسوان</div>
+                    <a href="https://services.nrea.gov.eg/"  class="image-link">الهيئة العامة للطاقة المتجددة</a>
+                </div>
+                <div class="effort-image">
+                    <img src="Assets\img\3.jpeg" alt="مزارع الرياح في مصر">
+                    <div class="effort-image-caption">مزارع الرياح في خليج السويس</div>
+                    <a href="https://acwapower.com/ar/projects/suez-wind-energy-11-gw/" target="_blank" class="image-link">شركة رياح خليج السويس</a>
+                </div>
+                <div class="effort-image">
+                    <img src="Assets\img\4.jpeg" alt="مشروعات إعادة التدوير في مصر">
+                    <div class="effort-image-caption">مشروعات إعادة التدوير</div>
+                    <a href="https://www.eeaa.gov.eg/Topics/83/163/index" target="_blank" class="image-link">مشروع إدارة المخلفات الصلبة</a>
+                </div>
+            </div>
+            
+            <div class="efforts-grid">
+                <div class="effort-card">
+                    <div class="effort-card-header color-1">
+                        <i class="fas fa-solar-panel"></i>
+                        <h3>مشروعات الطاقة المتجددة</h3>
+                    </div>
+                    <div class="effort-card-content">
+                        <p>تبني مصر استراتيجية طموحة للتحول إلى الطاقة النظيفة:</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> مجمع بنبان للطاقة الشمسية في أسوان، أحد أكبر المشاريع في العالم</li>
+                            <li><i class="fas fa-check-circle"></i> محطات طاقة الرياح في خليج السويس والزعفرانة</li>
+                            <li><i class="fas fa-check-circle"></i> مشروعات إنتاج الهيدروجين الأخضر كوقود نظيف</li>
+                            <li><i class="fas fa-check-circle"></i> محطة الضبعة للطاقة النووية السلمية</li>
+                        </ul>
+                        <a href="http://www.moee.gov.eg/test_new/home.aspx" target="_blank" class="effort-link">وزارة الكهرباء والطاقة المتجددة</a>
+                    </div>
+                </div>
+                
+                <div class="effort-card">
+                    <div class="effort-card-header color-2">
+                        <i class="fas fa-recycle"></i>
+                        <h3>إدارة المخلفات والتدوير</h3>
+                    </div>
+                    <div class="effort-card-content">
+                        <p>تحسين نظام إدارة المخلفات بمختلف أنواعها:</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> إنشاء مصانع لتحويل المخلفات إلى طاقة</li>
+                            <li><i class="fas fa-check-circle"></i> الحملات القومية لفصل المخلفات من المنبع</li>
+                            <li><i class="fas fa-check-circle"></i> مشروعات تحويل المخلفات الزراعية إلى أسمدة وطاقة</li>
+                            <li><i class="fas fa-check-circle"></i> التوسع في إنشاء محطات معالجة وتدوير المخلفات</li>
+                        </ul>
+                        <a href="https://www.eeaa.gov.eg/" target="_blank" class="effort-link">برنامج إدارة المخلفات</a>
+                    </div>
+                </div>
+                
+                <div class="effort-card">
+                    <div class="effort-card-header color-3">
+                        <i class="fas fa-tint"></i>
+                        <h3>ترشيد استهلاك المياه</h3>
+                    </div>
+                    <div class="effort-card-content">
+                        <p>مبادرات للحفاظ على الموارد المائية وترشيد الاستهلاك:</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> مشروع تبطين الترع لتقليل فقد المياه</li>
+                            <li><i class="fas fa-check-circle"></i> التحول لأنظمة الري الحديث لتوفير المياه</li>
+                            <li><i class="fas fa-check-circle"></i> إنشاء محطات معالجة مياه الصرف الصحي والزراعي</li>
+                            <li><i class="fas fa-check-circle"></i> حملات توعوية لترشيد استهلاك المياه</li>
+                        </ul>
+                        <a href="https://www.mwri.gov.eg" target="_blank" class="effort-link">وزارة الموارد المائية والري</a>
+                    </div>
+                </div>
+                
+            
+            <div class="egypt-vision">
+                <h2><i class="fas fa-flag"></i> رؤية مصر 2030 والاستدامة</h2>
+                <p>تتبنى مصر رؤية طموحة للتنمية المستدامة 2030، حيث تهدف إلى تحقيق التوازن بين الأبعاد الاقتصادية والاجتماعية والبيئية. وتشمل أهداف الرؤية في البعد البيئي:</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> تحسين جودة البيئة والحفاظ على الموارد الطبيعية</li>
+                    <li><i class="fas fa-check"></i> تنوع مصادر الطاقة والاعتماد على الطاقة المتجددة</li>
+                    <li><i class="fas fa-check"></i> مواجهة التغيرات المناخية والتكيف مع آثارها</li>
+                    <li><i class="fas fa-check"></i> تحقيق إدارة مستدامة للموارد الطبيعية</li>
+                    <li><i class="fas fa-check"></i> رفع الوعي البيئي لدى المواطنين</li>
+                </ul>
+                <a href="https://www.presidency.eg/ar/%D9%85%D8%B5%D8%B1/%D8%B1%D8%A4%D9%8A%D8%A9-%D9%85%D8%B5%D8%B1-2030/"  class="vision-link">اكتشف المزيد عن رؤية مصر 2030</a>
+            </div>
+            
+            <div class="egypt-cop27">
+                <h2><i class="fas fa-globe-africa"></i> استضافة مصر لمؤتمر المناخ COP27</h2>
+                <p>في نوفمبر 2022، استضافت مصر مؤتمر الأطراف السابع والعشرين لاتفاقية الأمم المتحدة الإطارية بشأن تغير المناخ (COP27) في شرم الشيخ، مما يؤكد دور مصر الريادي في قضايا المناخ على المستوى الإقليمي والدولي.</p>
+                <div class="cop27-images">
+                    <img src="Assets\img\5.jpeg" alt="مؤتمر المناخ COP27 في شرم الشيخ">
+                    <img src="Assets\img\6.jpeg" alt="الرئيس السيسي في مؤتمر المناخ">
+                </div>
+                <p>خلال المؤتمر، أطلقت مصر العديد من المبادرات الهامة مثل:</p>
+                <ul>
+                    <li><i class="fas fa-leaf"></i> مبادرة الانتقال العادل للطاقة</li>
+                    <li><i class="fas fa-tint"></i> مبادرة التكيف مع المياه من أجل المرونة</li>
+                    <li><i class="fas fa-utensils"></i> مبادرة الغذاء والزراعة من أجل التحول المستدام</li>
+                </ul>
+                <a href="https://unfccc.int/cop27#:~:text=About%20the%20conference,Session%20pages" class="cop-link">الموقع الرسمي لمؤتمر المناخ COP27</a>
+            </div>
+            
+            <div class="egypt-call-to-action">
+                <h2><i class="fas fa-hands-helping"></i> كيف يمكنك المشاركة؟</h2>
+                <p>يمكنك كمواطن مصري أن تساهم في جهود الدولة للحفاظ على البيئة من خلال:</p>
+                <div class="action-grid">
+                    <div class="action-item">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>ترشيد الاستهلاك</h3>
+                        <p>ترشيد استهلاك الكهرباء والمياه في منزلك</p>
+                    </div>
+                    <div class="action-item">
+                        <i class="fas fa-recycle"></i>
+                        <h3>الفصل من المنبع</h3>
+                        <p>فصل المخلفات القابلة للتدوير من المنزل</p>
+                    </div>
+                    <div class="action-item">
+                        <i class="fas fa-tree"></i>
+                        <h3>زراعة الأشجار</h3>
+                        <p>المشاركة في حملات التشجير وزراعة الأسطح</p>
+                    </div>
+                    <div class="action-item">
+                        <i class="fas fa-bullhorn"></i>
+                        <h3>نشر الوعي</h3>
+                        <p>توعية الأصدقاء والعائلة بأهمية الحفاظ على البيئة</p>
+                    </div>
+                </div>
+                <div class="action-links">
+                    <a href="https://www.eeaa.gov.eg/ar/opportunities/volunteer.aspx" target="_blank" class="action-link">التطوع في المبادرات البيئية</a>
+                    <a href="https://www.be-green.com" target="_blank" class="action-link">المبادرات المجتمعية الخضراء</a>
+                    <a href="https://www.moe.gov.eg/ar/sustainable-education" target="_blank" class="action-link">البرامج التعليمية للاستدامة</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div id="comments-component">
+    <div style="text-align: center; padding: 20px;">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>جاري تحميل نظام التعليقات...</p>
+    </div>
+</div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>عن الموقع</h3>
+                <p>نساعدك على حساب بصمتك الكربونية واتخاذ خطوات عملية لتقليل تأثيرك على البيئة</p>
+            </div>
+            <div class="footer-section">
+                <h3>اتصل بنا</h3>
+                <p>للاستفسارات أو المقترحات، يرجى التواصل عبر البريد الإلكتروني:</p>
+                <p>hakyorelekiaby@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 بصمتك الكربونية. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+</body>
+</html>

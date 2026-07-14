@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - بصمتك الكربونية</title>
+    <link rel="icon" href="Assets\img\Icon.png">
+    <!-- روابط CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Assets/css/auth.css">
+
+    <script>
+    // If already logged in, redirect to main page
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+    if (currentUser) {
+    window.location.href = "Carbonfootprint1.html";
+}
+</script>
+<body>
+    <header>
+        <h1><i class="fas fa-leaf"></i> تسجيل الدخول</h1>
+        <p>ادخل إلى حسابك للوصول إلى حاسبة البصمة الكربونية</p>
+    </header>
+    
+    <div class="container">
+        <div class="card">
+            <h2><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</h2>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                    <input type="email" id="email" required placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <input type="password" id="password" required placeholder="أدخل كلمة المرور">
+                </div>
+                
+                <button type="submit"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+                
+                <div id="errorMessage" class="error-message"></div>
+            </form>
+            
+            <div class="auth-links">
+                <p>ليس لديك حساب؟ <a href="signup.html">أنشئ حساب جديد</a></p>
+                <p><a href="Carbonfootprint1.html">الدخول كزائر (بدون حساب)</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2025 بصمتك الكربونية - كل الحقوق محفوظة</p>
+        <p>المساهمة في الحفاظ على كوكب الأرض مسؤوليتنا جميعاً</p>
+    </footer>
+    <!-- روابط JavaScript -->
+    <script src="Assets/js/auth.js"></script>
+</body>
+</html>
